@@ -31,26 +31,27 @@ export default function Footer() {
             </div>
             <div className="w-full md:w-auto md:min-w-[400px]">
               {submitted ? (
-                <div className="flex items-center justify-center gap-2 bg-white/20 backdrop-blur-md rounded-full border border-white/30 px-6 py-4">
-                  <CheckCircle size={20} />
-                  <span className="font-semibold">Guide envoyé par email !</span>
+                <div className="flex items-center justify-center gap-2 bg-white/20 backdrop-blur-md rounded-full border border-white/30 px-4 md:px-6 py-3 md:py-4 text-sm md:text-base">
+                  <CheckCircle size={18} className="flex-shrink-0" />
+                  <span className="font-semibold">Guide envoyé !</span>
                 </div>
               ) : (
-                <form onSubmit={handleGuideSubmit} className="flex gap-2">
+                <form onSubmit={handleGuideSubmit} className="flex flex-col sm:flex-row gap-2">
                   <input
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Votre email"
-                    className="flex-1 bg-white/20 backdrop-blur-md rounded-full border border-white/30 px-6 py-3 text-white placeholder-white/70 focus:bg-white/30 focus:outline-none focus:ring-2 focus:ring-white/50 transition-all"
+                    className="flex-1 bg-white/20 backdrop-blur-md rounded-full border border-white/30 px-4 md:px-6 py-3 text-white placeholder-white/70 focus:bg-white/30 focus:outline-none focus:ring-2 focus:ring-white/50 transition-all text-sm md:text-base"
                   />
                   <button
                     type="submit"
-                    className="bg-white text-rose-600 px-6 py-3 rounded-full font-semibold hover:bg-rose-50 transition-all flex items-center gap-2 whitespace-nowrap"
+                    className="bg-white text-rose-600 px-4 md:px-6 py-3 rounded-full font-semibold hover:bg-rose-50 transition-all flex items-center justify-center gap-2 whitespace-nowrap text-sm md:text-base"
                   >
-                    <Download size={18} />
-                    Obtenir le guide
+                    <Download size={16} className="md:w-[18px] md:h-[18px]" />
+                    <span className="hidden sm:inline">Obtenir le guide</span>
+                    <span className="sm:hidden">Télécharger</span>
                   </button>
                 </form>
               )}
