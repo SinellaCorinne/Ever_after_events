@@ -14,18 +14,13 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Gestion du scroll avec offset pour le header fixed
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    setIsMenuOpen(false);
-    
-    const targetId = href.replace('#', '');
-    const targetElement = document.getElementById(targetId);
-    
-    if (targetElement) {
-      const headerOffset = 80; // Hauteur du header
-      const elementPosition = targetElement.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+  // Fonction de scroll simplifiée et plus robuste
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      const headerOffset = 80;
+      const elementPosition = element.offsetTop;
+      const offsetPosition = elementPosition - headerOffset;
 
       window.scrollTo({
         top: offsetPosition,
@@ -35,12 +30,12 @@ export default function Header() {
   };
 
   const navLinks = [
-    { name: 'Accueil', href: '#hero' },
-    { name: 'À Propos', href: '#about' },
-    { name: 'Services', href: '#services' },
-    { name: 'Galerie', href: '#gallery' },
-    { name: 'Avis', href: '#testimonials' },
-    { name: 'Contact', href: '#contact' },
+    { name: 'Accueil', href: 'hero' },
+    { name: 'À Propos', href: 'about' },
+    { name: 'Services', href: 'services' },
+    { name: 'Galerie', href: 'gallery' },
+    { name: 'Avis', href: 'testimonials' },
+    { name: 'Contact', href: 'contact' },
   ];
 
   return (
@@ -70,18 +65,17 @@ export default function Header() {
           {/* Desktop Navigation */}
           <div className="hidden md:flex space-x-8">
             {navLinks.map((link, index) => (
-              <motion.a
+              <motion.button
                 key={link.name}
-                href={link.href}
-                onClick={(e) => handleNavClick(e, link.href)}
+                onClick={() => scrollToSection(link.href)}
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1, duration: 0.5 }}
-                className="relative text-gray-700 hover:text-amber-700 transition-colors duration-300 font-medium group cursor-pointer"
+                className="relative text-gray-700 hover:text-amber-700 transition-colors duration-300 font-medium group cursor-pointer bg-transparent border-0"
               >
                 {link.name}
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-amber-600 to-yellow-600 group-hover:w-full transition-all duration-300" />
-              </motion.a>
+              </motion.button>
             ))}
           </div>
 
@@ -108,28 +102,14 @@ export default function Header() {
                 {navLinks.map((link, index) => (
                   <motion.button
                     key={link.name}
-                    onClick={(e) => {
-                      e.preventDefault();
+                    onClick={() => {
                       setIsMenuOpen(false);
-                      
-                      const targetId = link.href.replace('#', '');
-                      const targetElement = document.getElementById(targetId);
-                      
-                      if (targetElement) {
-                        const headerOffset = 80;
-                        const elementPosition = targetElement.getBoundingClientRect().top;
-                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-                        window.scrollTo({
-                          top: offsetPosition,
-                          behavior: 'smooth'
-                        });
-                      }
+                      setTimeout(() => scrollToSection(link.href), 300);
                     }}
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: index * 0.1 }}
-                    className="w-full text-left block px-4 py-2 text-gray-700 hover:bg-amber-50 hover:text-amber-700 rounded-lg transition-colors cursor-pointer"
+                    className="w-full text-left block px-4 py-2 text-gray-700 hover:bg-amber-50 hover:text-amber-700 rounded-lg transition-colors cursor-pointer bg-transparent border-0"
                   >
                     {link.name}
                   </motion.button>
