@@ -14,6 +14,26 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Gestion du scroll avec offset pour le header fixed
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    setIsMenuOpen(false);
+    
+    const targetId = href.replace('#', '');
+    const targetElement = document.getElementById(targetId);
+    
+    if (targetElement) {
+      const headerOffset = 80; // Hauteur du header
+      const elementPosition = targetElement.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
+    }
+  };
+
   const navLinks = [
     { name: 'Accueil', href: '#hero' },
     { name: 'À Propos', href: '#about' },
@@ -53,10 +73,11 @@ export default function Header() {
               <motion.a
                 key={link.name}
                 href={link.href}
+                onClick={(e) => handleNavClick(e, link.href)}
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1, duration: 0.5 }}
-                className="relative text-gray-700 hover:text-amber-700 transition-colors duration-300 font-medium group"
+                className="relative text-gray-700 hover:text-amber-700 transition-colors duration-300 font-medium group cursor-pointer"
               >
                 {link.name}
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-amber-600 to-yellow-600 group-hover:w-full transition-all duration-300" />
@@ -88,11 +109,11 @@ export default function Header() {
                   <motion.a
                     key={link.name}
                     href={link.href}
-                    onClick={() => setIsMenuOpen(false)}
+                    onClick={(e) => handleNavClick(e, link.href)}
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: index * 0.1 }}
-                    className="block px-4 py-2 text-gray-700 hover:bg-amber-50 hover:text-amber-700 rounded-lg transition-colors"
+                    className="block px-4 py-2 text-gray-700 hover:bg-amber-50 hover:text-amber-700 rounded-lg transition-colors cursor-pointer"
                   >
                     {link.name}
                   </motion.a>

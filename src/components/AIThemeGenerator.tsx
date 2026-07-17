@@ -154,7 +154,7 @@ export default function AIThemeGenerator() {
   };
 
   return (
-    <section className="relative py-24 bg-gradient-to-br from-rose-50 via-white to-purple-50 overflow-hidden">
+    <section id="ai-theme" className="relative py-24 bg-gradient-to-br from-rose-50 via-white to-purple-50 overflow-hidden">
       {/* Halos lumineux animés */}
       <div className="absolute top-20 left-10 w-96 h-96 bg-gradient-to-br from-rose-300/40 to-pink-300/40 rounded-full blur-3xl opacity-40 animate-blob" />
       <div className="absolute bottom-20 right-10 w-96 h-96 bg-gradient-to-br from-purple-300/40 to-rose-300/40 rounded-full blur-3xl opacity-40 animate-blob animation-delay-2000" />

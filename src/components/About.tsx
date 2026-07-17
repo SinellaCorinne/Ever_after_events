@@ -79,7 +79,7 @@ export default function About() {
             >
               <span className="inline-flex items-center gap-2 px-6 py-2 bg-gradient-to-r from-rose-50 to-pink-50 border border-rose-200 rounded-full text-xs font-bold tracking-[0.2em] text-rose-700 uppercase">
                 <Sparkles size={14} className="text-rose-500" />
-                L'Esprit Ever After
+                L'Esprit Ever After Events
               </span>
             </motion.div>
 
