@@ -1,0 +1,388 @@
+@import "tailwindcss";
+
+/* ============================
+   🎨 PALETTE MONOCHROME ROSE LUXUEUX
+   Élégant, Romantique et Raffiné
+   ============================ */
+
+@theme {
+  /* Palette Rose Premium - Inspirée par Dior Rose et Peonies */
+  --color-primary-50: #FFF1F4;    /* Rose nuage - ultra léger */
+  --color-primary-100: #FFE1E8;   /* Rose poudre - délicat */
+  --color-primary-200: #FFC7D6;   /* Rose bonbon - doux */
+  --color-primary-300: #FFADC4;   /* Rose pêche - lumineux */
+  --color-primary-400: #FF85A8;   /* Rose corail - vibrant */
+  --color-primary-500: #FF6B9D;   /* ROSE PRINCIPAL - signature */
+  --color-primary-600: #EC4899;   /* Rose fuchsia - intense */
+  --color-primary-700: #DB2777;   /* Rose magenta - profond */
+  --color-primary-800: #BE185D;   /* Rose pourpre - riche */
+  --color-primary-900: #9F1239;   /* Bordeaux rosé - sophistiqué */
+  
+  /* Application cohérente avec nuances subtiles */
+  --color-rose-50: var(--color-primary-50);
+  --color-rose-100: var(--color-primary-100);
+  --color-rose-400: var(--color-primary-400);
+  --color-rose-600: var(--color-primary-600);
+  --color-rose-700: var(--color-primary-700);
+  
+  --color-amber-50: var(--color-primary-50);
+  --color-amber-100: var(--color-primary-100);
+  --color-amber-200: var(--color-primary-200);
+  --color-amber-300: var(--color-primary-300);
+  --color-amber-600: var(--color-primary-500);
+  --color-amber-700: var(--color-primary-700);
+  --color-amber-800: var(--color-primary-800);
+  
+  --color-yellow-50: var(--color-primary-50);
+  --color-yellow-100: var(--color-primary-100);
+  --color-yellow-300: var(--color-primary-300);
+  --color-yellow-600: var(--color-primary-600);
+  
+  --color-purple-50: var(--color-primary-50);
+  --color-purple-100: var(--color-primary-100);
+  --color-purple-500: var(--color-primary-600);
+  --color-purple-600: var(--color-primary-700);
+  --color-purple-700: var(--color-primary-800);
+}
+
+/* Reste du CSS identique à gold */
+@layer base {
+  :root {
+    --font-heading: 'Playfair Display', Georgia, serif;
+    --font-body: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    --font-accent: 'Cormorant Garamond', Georgia, serif;
+  }
+  
+  body {
+    font-family: var(--font-body);
+    font-weight: 300;
+    letter-spacing: 0.015em;
+  }
+  
+  h1, h2, h3 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  
+  .font-serif {
+    font-family: var(--font-heading) !important;
+  }
+}
+
+@keyframes blob {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(255, 107, 157, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(255, 107, 157, 0.6);
+  }
+}
+
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes rotate-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  10%, 30% {
+    transform: scale(1.1);
+  }
+  20%, 40% {
+    transform: scale(0.95);
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@layer utilities {
+  /* Animations de base */
+  .animate-blob { animation: blob 8s infinite cubic-bezier(0.4, 0, 0.2, 1); }
+  .animate-shimmer {
+    animation: shimmer 3s infinite linear;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.3) 50%, transparent 100%);
+    background-size: 1000px 100%;
+  }
+  .animate-float { animation: float 6s ease-in-out infinite; }
+  
+  /* Nouvelles animations premium */
+  .animate-fadeInUp { animation: fadeInUp 0.8s ease-out forwards; }
+  .animate-fadeInDown { animation: fadeInDown 0.8s ease-out forwards; }
+  .animate-scaleIn { animation: scaleIn 0.6s ease-out forwards; }
+  .animate-slideInLeft { animation: slideInLeft 0.8s ease-out forwards; }
+  .animate-slideInRight { animation: slideInRight 0.8s ease-out forwards; }
+  .animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+  .animate-gradient-shift {
+    animation: gradient-shift 8s ease infinite;
+    background-size: 200% 200%;
+  }
+  .animate-rotate-slow { animation: rotate-slow 20s linear infinite; }
+  .animate-heartbeat { animation: heartbeat 1.5s ease-in-out infinite; }
+  .animate-sparkle { animation: sparkle 2s ease-in-out infinite; }
+  
+  /* Délais d'animation */
+  .animation-delay-100 { animation-delay: 0.1s; }
+  .animation-delay-200 { animation-delay: 0.2s; }
+  .animation-delay-300 { animation-delay: 0.3s; }
+  .animation-delay-500 { animation-delay: 0.5s; }
+  .animation-delay-1000 { animation-delay: 1s; }
+  .animation-delay-2000 { animation-delay: 2s; }
+  .animation-delay-4000 { animation-delay: 4s; }
+  
+  /* Effets de verre améliorés */
+  .glass {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 8px 32px rgba(255, 107, 157, 0.1);
+  }
+  
+  .glass-dark {
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+  
+  .glass-rose {
+    background: rgba(255, 107, 157, 0.1);
+    backdrop-filter: blur(12px) saturate(150%);
+    border: 1px solid rgba(255, 107, 157, 0.3);
+    box-shadow: 0 8px 32px rgba(255, 107, 157, 0.15);
+  }
+  
+  /* Effets de hover élégants */
+  .hover-lift {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 30px 60px -12px rgba(255, 107, 157, 0.35);
+  }
+  
+  .hover-glow {
+    transition: all 0.3s ease;
+  }
+  
+  .hover-glow:hover {
+    box-shadow: 0 0 30px rgba(255, 107, 157, 0.6),
+                0 0 60px rgba(255, 107, 157, 0.4),
+                0 0 90px rgba(255, 107, 157, 0.2);
+    transform: scale(1.05);
+  }
+  
+  .hover-shine {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .hover-shine::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.6s ease;
+  }
+  
+  .hover-shine:hover::before {
+    left: 100%;
+  }
+  
+  /* Dégradés de texte premium */
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #FF6B9D 0%, #FFADC4 50%, #FFC7D6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .text-gradient-rose {
+    background: linear-gradient(135deg, #EC4899 0%, #FF85A8 50%, #FFADC4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .text-gradient-rose-vibrant {
+    background: linear-gradient(135deg, #DB2777 0%, #FF6B9D 50%, #FF85A8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-size: 200% auto;
+    animation: gradient-shift 3s ease infinite;
+  }
+  
+  /* Badges et étiquettes */
+  .badge-luxe {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, rgba(255, 107, 157, 0.1) 0%, rgba(255, 173, 196, 0.1) 100%);
+    border: 1px solid rgba(255, 107, 157, 0.3);
+    box-shadow: 0 4px 12px rgba(255, 107, 157, 0.15);
+    transition: all 0.3s ease;
+  }
+  
+  .badge-luxe:hover {
+    background: linear-gradient(135deg, rgba(255, 107, 157, 0.2) 0%, rgba(255, 173, 196, 0.2) 100%);
+    box-shadow: 0 6px 20px rgba(255, 107, 157, 0.25);
+    transform: translateY(-2px);
+  }
+  
+  /* Effets de particules */
+  .particle-bg {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .particle-bg::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background-image: 
+      radial-gradient(circle, rgba(255, 107, 157, 0.1) 1px, transparent 1px),
+      radial-gradient(circle, rgba(255, 173, 196, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px, 80px 80px;
+    background-position: 0 0, 40px 40px;
+    animation: rotate-slow 60s linear infinite;
+    pointer-events: none;
+  }
+  
+  /* Scrollbar personnalisée premium */
+  ::-webkit-scrollbar { 
+    width: 12px; 
+    height: 12px;
+  }
+  
+  ::-webkit-scrollbar-track { 
+    background: linear-gradient(180deg, #FFF1F4 0%, #FFE1E8 100%);
+    border-radius: 10px;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #FF6B9D 0%, #EC4899 50%, #DB2777 100%);
+    border-radius: 10px;
+    border: 2px solid #FFF1F4;
+    transition: all 0.3s ease;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #FF85A8 0%, #FF6B9D 50%, #EC4899 100%);
+    box-shadow: 0 0 10px rgba(255, 107, 157, 0.5);
+  }
+}
+
+* { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}

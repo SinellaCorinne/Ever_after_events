@@ -1,0 +1,76 @@
+/* Palette 3 - Vert Sauge & Terracotta */
+/* Pour l'utiliser: remplacer l'import dans App.tsx par './palette-sage-terracotta.css' */
+
+@import "tailwindcss";
+
+@theme {
+  /* Couleurs principales */
+  --color-primary: #9CAF88; /* Vert sauge */
+  --color-primary-light: #E8F0E3; /* Vert très clair */
+  --color-primary-dark: #6B8E5F; /* Vert foncé */
+  
+  --color-secondary: #D4816B; /* Terracotta */
+  --color-secondary-light: #F5D5C8; /* Terracotta clair */
+  
+  --color-accent: #E8DCC4; /* Crème */
+  --color-accent-light: #F5F1E8; /* Crème clair */
+  
+  /* Remplacements Tailwind */
+  --color-rose-50: #F5F1E8;
+  --color-rose-100: #E8F0E3;
+  --color-rose-400: #9CAF88;
+  --color-rose-600: #6B8E5F;
+  --color-rose-700: #4A6B42;
+  
+  --color-purple-50: #F9F5F2;
+  --color-purple-100: #F5D5C8;
+  --color-purple-500: #D4816B;
+  --color-purple-600: #B86B56;
+  --color-purple-700: #9B5544;
+  
+  --color-pink-50: #FBF9F6;
+  --color-pink-100: #F0E6D6;
+  --color-pink-600: #C9A77C;
+}
+
+@layer utilities {
+  .animate-blob {
+    animation: blob 7s infinite;
+  }
+  
+  .animation-delay-2000 {
+    animation-delay: 2s;
+  }
+  
+  .animation-delay-4000 {
+    animation-delay: 4s;
+  }
+}
+
+@keyframes blob {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

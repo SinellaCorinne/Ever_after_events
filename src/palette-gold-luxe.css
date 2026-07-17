@@ -1,0 +1,76 @@
+/* Palette 2 - Or & Champagne Luxe */
+/* Pour l'utiliser: remplacer l'import dans App.tsx par './palette-gold-luxe.css' */
+
+@import "tailwindcss";
+
+@theme {
+  /* Couleurs principales */
+  --color-primary: #D4AF37; /* Or */
+  --color-primary-light: #F4E4C1; /* Champagne clair */
+  --color-primary-dark: #9B7E2F; /* Or foncé */
+  
+  --color-secondary: #1A1A1A; /* Noir élégant */
+  --color-secondary-light: #3D3D3D; /* Gris foncé */
+  
+  --color-accent: #8B7355; /* Bronze */
+  --color-accent-light: #C9B591; /* Beige doré */
+  
+  /* Remplacements Tailwind */
+  --color-rose-50: #F9F7F4;
+  --color-rose-100: #F4E4C1;
+  --color-rose-400: #D4AF37;
+  --color-rose-600: #9B7E2F;
+  --color-rose-700: #7A6524;
+  
+  --color-purple-50: #F5F3F0;
+  --color-purple-100: #E8DCC4;
+  --color-purple-500: #8B7355;
+  --color-purple-600: #6B5943;
+  --color-purple-700: #4A3D2E;
+  
+  --color-pink-50: #FAF8F5;
+  --color-pink-100: #F0E6D6;
+  --color-pink-600: #B8956A;
+}
+
+@layer utilities {
+  .animate-blob {
+    animation: blob 7s infinite;
+  }
+  
+  .animation-delay-2000 {
+    animation-delay: 2s;
+  }
+  
+  .animation-delay-4000 {
+    animation-delay: 4s;
+  }
+}
+
+@keyframes blob {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: 'Playfair Display', Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

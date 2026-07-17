@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+/* ============================
+   🎨 PALETTE MONOCHROME VERT SAUGE
+   Moderne et naturel
+   ============================ */
+
+@theme {
+  /* Palette Vert Sauge - Du plus clair au plus foncé */
+  --color-primary-50: #F5F9F4;    /* Vert menthe clair */
+  --color-primary-100: #E8F0E3;   /* Vert très clair */
+  --color-primary-200: #D1E0CA;   /* Vert pastel */
+  --color-primary-300: #B8CEB0;   /* Vert doux */
+  --color-primary-400: #A5BD96;   /* Vert sauge clair */
+  --color-primary-500: #9CAF88;   /* VERT SAUGE PRINCIPAL */
+  --color-primary-600: #7A9469;   /* Vert sauge foncé */
+  --color-primary-700: #6B8E5F;   /* Vert olive */
+  --color-primary-800: #4A6B42;   /* Vert forêt */
+  --color-primary-900: #3A5534;   /* Vert profond */
+  
+  /* Application cohérente */
+  --color-rose-50: var(--color-primary-50);
+  --color-rose-100: var(--color-primary-100);
+  --color-rose-400: var(--color-primary-400);
+  --color-rose-600: var(--color-primary-500);
+  --color-rose-700: var(--color-primary-700);
+  
+  --color-amber-50: var(--color-primary-50);
+  --color-amber-100: var(--color-primary-100);
+  --color-amber-200: var(--color-primary-200);
+  --color-amber-300: var(--color-primary-300);
+  --color-amber-600: var(--color-primary-500);
+  --color-amber-700: var(--color-primary-700);
+  --color-amber-800: var(--color-primary-800);
+  
+  --color-yellow-50: var(--color-primary-50);
+  --color-yellow-100: var(--color-primary-100);
+  --color-yellow-300: var(--color-primary-300);
+  --color-yellow-600: var(--color-primary-600);
+  
+  --color-purple-50: var(--color-primary-50);
+  --color-purple-100: var(--color-primary-100);
+  --color-purple-500: var(--color-primary-500);
+  --color-purple-600: var(--color-primary-600);
+  --color-purple-700: var(--color-primary-700);
+}
+
+@layer base {
+  :root {
+    --font-heading: 'Playfair Display', Georgia, serif;
+    --font-body: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    --font-accent: 'Cormorant Garamond', Georgia, serif;
+  }
+  
+  body {
+    font-family: var(--font-body);
+    font-weight: 300;
+    letter-spacing: 0.015em;
+  }
+  
+  h1, h2, h3 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  
+  .font-serif {
+    font-family: var(--font-heading) !important;
+  }
+}
+
+@keyframes blob {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@layer utilities {
+  .animate-blob { animation: blob 8s infinite cubic-bezier(0.4, 0, 0.2, 1); }
+  .animate-shimmer {
+    animation: shimmer 3s infinite linear;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.3) 50%, transparent 100%);
+    background-size: 1000px 100%;
+  }
+  .animate-float { animation: float 6s ease-in-out infinite; }
+  .animation-delay-2000 { animation-delay: 2s; }
+  .animation-delay-4000 { animation-delay: 4s; }
+  
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+  }
+  
+  .glass-dark {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .hover-lift {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px -12px rgba(156, 175, 136, 0.3);
+  }
+  
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #9CAF88 0%, #B8CEB0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .text-gradient-rose {
+    background: linear-gradient(135deg, #9CAF88 0%, #A5BD96 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .badge-luxe {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: #E8F0E3; }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #9CAF88 0%, #6B8E5F 100%);
+    border-radius: 10px;
+  }
+}
+
+* { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
