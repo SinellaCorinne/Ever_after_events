@@ -86,7 +86,16 @@ export default function Contact() {
             className="bg-white/80 backdrop-blur-xl rounded-3xl p-8 border border-rose-100 shadow-xl space-y-8"
           >
             <div>
-              <h3 className="text-2xl font-serif font-bold text-gray-900 mb-6">
+              <h3 className="text-2xl font-serif fc % git remote add origin https://github.com/SinellaCorinne/Ever_after_events.git
+error: remote origin already exists.
+macbook@MacBook-Pro-de-macbook public % git remote remove -v
+error: unknown switch `v'
+usage: git remote remove <name>
+
+macbook@MacBook-Pro-de-macbook public % git remote remove   
+usage: git remote remove <name>
+
+macbook@MacBook-Pro-de-macbook public % ont-bold text-gray-900 mb-6">
                 L'Agence Ever After Events
               </h3>
 
@@ -304,7 +313,7 @@ export default function Contact() {
                 className="w-full py-4 rounded-full bg-gradient-to-r from-rose-600 via-rose-500 to-purple-600 text-white font-serif font-semibold tracking-wider shadow-lg hover:shadow-rose-200 hover:scale-[1.02] transition-all flex items-center justify-center gap-2"
               >
                 <Send size={20} />
-                Envoyer ma demande de consultation
+                Envoyer ma demande 
               </button>
             </form>
           </motion.div>

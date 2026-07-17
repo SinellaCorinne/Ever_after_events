@@ -18,40 +18,39 @@ export default function Footer() {
   return (
     <footer className="relative bg-gray-950">
       {/* Bannière Guide de Mariage - Intégrée en haut du footer */}
-      <div className="bg-gradient-to-r from-rose-600 via-rose-500 to-purple-600 py-12">
-        <div className="max-w-5xl mx-auto px-4">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-white">
-            <div className="flex-1 text-center md:text-left">
-              <h3 className="text-2xl md:text-3xl font-serif font-bold mb-2">
+      <div className="bg-gradient-to-r from-rose-600 via-rose-500 to-purple-600 py-8 md:py-12">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="flex-1 text-center md:text-left w-full md:w-auto">
+              <h3 className="text-xl sm:text-2xl md:text-3xl font-serif font-bold mb-2">
                 Téléchargez notre Guide de Mariage 2026
               </h3>
               <p className="text-white/90 text-sm md:text-base">
                 Les 10 secrets pour planifier un mariage d'exception sans stress.
               </p>
             </div>
-            <div className="w-full md:w-auto md:min-w-[400px]">
+            <div className="w-full md:w-auto md:min-w-[380px]">
               {submitted ? (
-                <div className="flex items-center justify-center gap-2 bg-white/20 backdrop-blur-md rounded-full border border-white/30 px-4 md:px-6 py-3 md:py-4 text-sm md:text-base">
+                <div className="flex items-center justify-center gap-2 bg-white/20 backdrop-blur-md rounded-full border border-white/30 px-4 sm:px-6 py-3 md:py-4 text-sm md:text-base">
                   <CheckCircle size={18} className="flex-shrink-0" />
                   <span className="font-semibold">Guide envoyé !</span>
                 </div>
               ) : (
-                <form onSubmit={handleGuideSubmit} className="flex flex-col sm:flex-row gap-2">
+                <form onSubmit={handleGuideSubmit} className="flex flex-col gap-3 w-full">
                   <input
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Votre email"
-                    className="flex-1 bg-white/20 backdrop-blur-md rounded-full border border-white/30 px-4 md:px-6 py-3 text-white placeholder-white/70 focus:bg-white/30 focus:outline-none focus:ring-2 focus:ring-white/50 transition-all text-sm md:text-base"
+                    className="w-full bg-white/20 backdrop-blur-md rounded-full border border-white/30 px-4 sm:px-6 py-3 text-white placeholder-white/70 focus:bg-white/30 focus:outline-none focus:ring-2 focus:ring-white/50 transition-all text-sm md:text-base"
                   />
                   <button
                     type="submit"
-                    className="bg-white text-rose-600 px-4 md:px-6 py-3 rounded-full font-semibold hover:bg-rose-50 transition-all flex items-center justify-center gap-2 whitespace-nowrap text-sm md:text-base"
+                    className="w-full bg-white text-rose-600 px-4 sm:px-6 py-3 rounded-full font-semibold hover:bg-rose-50 transition-all flex items-center justify-center gap-2 text-sm md:text-base"
                   >
-                    <Download size={16} className="md:w-[18px] md:h-[18px]" />
-                    <span className="hidden sm:inline">Obtenir le guide</span>
-                    <span className="sm:hidden">Télécharger</span>
+                    <Download size={16} className="sm:w-[18px] sm:h-[18px]" />
+                    Obtenir le guide
                   </button>
                 </form>
               )}
