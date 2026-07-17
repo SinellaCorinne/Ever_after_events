@@ -106,17 +106,33 @@ export default function Header() {
             >
               <div className="py-4 space-y-2">
                 {navLinks.map((link, index) => (
-                  <motion.a
+                  <motion.button
                     key={link.name}
-                    href={link.href}
-                    onClick={(e) => handleNavClick(e, link.href)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setIsMenuOpen(false);
+                      
+                      const targetId = link.href.replace('#', '');
+                      const targetElement = document.getElementById(targetId);
+                      
+                      if (targetElement) {
+                        const headerOffset = 80;
+                        const elementPosition = targetElement.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                        window.scrollTo({
+                          top: offsetPosition,
+                          behavior: 'smooth'
+                        });
+                      }
+                    }}
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: index * 0.1 }}
-                    className="block px-4 py-2 text-gray-700 hover:bg-amber-50 hover:text-amber-700 rounded-lg transition-colors cursor-pointer"
+                    className="w-full text-left block px-4 py-2 text-gray-700 hover:bg-amber-50 hover:text-amber-700 rounded-lg transition-colors cursor-pointer"
                   >
                     {link.name}
-                  </motion.a>
+                  </motion.button>
                 ))}
               </div>
             </motion.div>
